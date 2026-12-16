@@ -1,8 +1,15 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+test("shows Prathmesh's portfolio and project list", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(
+    screen.getByRole("heading", { name: /building useful software, with purpose/i })
+  ).toBeInTheDocument();
+  expect(screen.getAllByText("Prathmesh Patil")).toHaveLength(2);
+  expect(screen.getByRole("heading", { name: "Digital Dairy Farm Management" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Smart College ERP" })).toBeInTheDocument();
+  expect(screen.getByText("Veracity Software · Pune")).toBeInTheDocument();
+  expect(screen.getAllByText("placeholder")).toHaveLength(3);
 });
